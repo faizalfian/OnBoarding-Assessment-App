@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(wsl -l -v)",
+      "PowerShell(wsl -d Ubuntu -- bash -c \"echo HOME=\\\\$HOME && ls -la \\\\$HOME/.claude 2>&1 || echo 'no .claude dir'\")",
+      "PowerShell(wsl -d Ubuntu -- printenv HOME)",
+      "PowerShell(wsl -d Ubuntu -- ls -la /home/alfian/.claude)",
+      "PowerShell(wsl -d Ubuntu -- cat /home/alfian/.claude/settings.json)",
+      "PowerShell(wsl -d Ubuntu -- bash -c \"mkdir -p /home/alfian/.claude/skills && for n in caveman design-an-interface diagnose edit-article find-skills git-guardrails-claude-code grill-me grill-with-docs handoff improve-codebase-architecture migrate-to-shoehorn obsidian-vault prototype qa request-refactor-plan review scaffold-exercises setup-matt-pocock-skills setup-pre-commit tdd teach to-issues to-prd triage ubiquitous-language write-a-skill writing-beats writing-fragments writing-shape zoom-out; do ln -sfn /mnt/c/Users/Al/.agents/skills/$n /home/alfian/.claude/skills/$n; done && ls /home/alfian/.claude/skills | wc -l\")",
+      "PowerShell(wsl -d Ubuntu -- bash -c \"ls -la /home/alfian/.claude/skills | head -40\")",
+      "PowerShell(wsl -d Ubuntu -- rm -f /home/alfian/.claude/skills/skills)",
+      "PowerShell(wsl -d Ubuntu -- bash -c 'for n in caveman design-an-interface diagnose edit-article find-skills git-guardrails-claude-code grill-me grill-with-docs handoff improve-codebase-architecture migrate-to-shoehorn obsidian-vault prototype qa request-refactor-plan review scaffold-exercises setup-matt-pocock-skills setup-pre-commit tdd teach to-issues to-prd triage ubiquitous-language write-a-skill writing-beats writing-fragments writing-shape zoom-out; do ln -sfn /mnt/c/Users/Al/.agents/skills/$n /home/alfian/.claude/skills/$n; done; ls /home/alfian/.claude/skills | wc -l')",
+      "PowerShell(wsl -d Ubuntu -- bash -c 'ls -la /home/alfian/.claude/skills')",
+      "PowerShell(wsl -d Ubuntu -- bash /mnt/c/Users/Al/AppData/Local/Temp/claude/C--Users-Al-Documents-Projects-Solution-Based-OnBoarding-Assessment-App/d7e2b8d0-520a-443d-b22d-03507aa255fb/scratchpad/setup_skills.sh)",
+      "PowerShell(wsl -d Ubuntu -- cp -r /mnt/c/Users/Al/.claude/memory /home/alfian/.claude/memory)",
+      "PowerShell(wsl -d Ubuntu -- cp -r /mnt/c/Users/Al/.claude/plugins /home/alfian/.claude/plugins)",
+      "PowerShell(wsl -d Ubuntu -- bash -c 'echo MEM:; ls /home/alfian/.claude/memory; echo PLUG:; ls /home/alfian/.claude/plugins')",
+      "PowerShell(wsl -d Ubuntu -- cp /mnt/c/Users/Al/AppData/Local/Temp/claude/C--Users-Al-Documents-Projects-Solution-Based-OnBoarding-Assessment-App/d7e2b8d0-520a-443d-b22d-03507aa255fb/scratchpad/wsl_settings.json /home/alfian/.claude/settings.json)",
+      "PowerShell(wsl -d Ubuntu -- bash -c 'python3 -c \"import json; json.load\\(open\\(\\\\\"/home/alfian/.claude/settings.json\\\\\"\\)\\)\" && echo VALID_JSON; ls -la /home/alfian/.claude')",
+      "PowerShell(wsl -d Ubuntu -- python3 -m json.tool /home/alfian/.claude/settings.json)"
+    ]
+  },
+  "enabledMcpjsonServers": [
+    "shadcn"
+  ]
+}
