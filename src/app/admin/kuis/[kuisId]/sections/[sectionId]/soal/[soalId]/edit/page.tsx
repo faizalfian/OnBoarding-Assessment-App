@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
-import { soal } from "@/db/schema";
+import { soal, section } from "@/db/schema";
 import { getSession } from "@/lib/auth/session";
 import { SoalForm } from "../../soal-form";
 
@@ -23,9 +23,21 @@ export default async function EditSoalPage({
     .limit(1);
   if (!row) notFound();
 
+  const [sectionRow] = await db
+    .select()
+    .from(section)
+    .where(eq(section.id, Number(sectionId)))
+    .limit(1);
+  if (!sectionRow) notFound();
+
   return (
     <div className="flex flex-1 items-center justify-center p-4">
-      <SoalForm kuisId={Number(kuisId)} sectionId={Number(sectionId)} soal={row} />
+      <SoalForm
+        kuisId={Number(kuisId)}
+        sectionId={Number(sectionId)}
+        soal={row}
+        tipeSection={sectionRow.tipeSection}
+      />
     </div>
   );
 }

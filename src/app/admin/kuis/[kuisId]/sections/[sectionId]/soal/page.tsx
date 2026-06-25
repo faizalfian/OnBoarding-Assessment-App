@@ -40,18 +40,18 @@ export default async function SoalListPage({
           >
             &larr; Sections
           </Link>
-          <h1 className="text-2xl font-semibold">Questions — {sectionRow.judul}</h1>
+          <h1 className="text-2xl font-semibold">Pertanyaan — {sectionRow.judul}</h1>
         </div>
         <Link
           href={`/admin/kuis/${kuisIdNum}/sections/${sectionIdNum}/soal/new`}
           className={buttonVariants()}
         >
-          + New question
+          + Pertanyaan baru
         </Link>
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
-        {soalRows.length === 0 && <p className="text-muted-foreground">No questions yet.</p>}
+        {soalRows.length === 0 && <p className="text-muted-foreground">Belum ada pertanyaan.</p>}
         {soalRows.map((q) => (
           <div
             key={q.id}
@@ -61,7 +61,7 @@ export default async function SoalListPage({
               <span className="font-medium">
                 {q.urutan}. {q.pertanyaan}
               </span>
-              <p className="text-sm text-muted-foreground">Weight: {q.bobotSkor}</p>
+              <p className="text-sm text-muted-foreground">Bobot: {q.bobotSkor}</p>
             </div>
             <div className="flex items-center gap-2">
               <Link
@@ -75,7 +75,7 @@ export default async function SoalListPage({
                 <input type="hidden" name="kuisId" value={kuisIdNum} />
                 <input type="hidden" name="sectionId" value={sectionIdNum} />
                 <Button variant="destructive" size="sm" type="submit">
-                  Delete
+                  Hapus
                 </Button>
               </form>
             </div>

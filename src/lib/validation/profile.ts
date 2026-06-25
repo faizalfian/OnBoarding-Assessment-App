@@ -2,20 +2,11 @@ import { z } from "zod";
 
 export const agamaOptions = [
   "Islam",
-  "Kristen",
+  "Kristen Protestan",
   "Katolik",
   "Hindu",
   "Buddha",
   "Konghucu",
-  "Lainnya",
-] as const;
-
-export const transportasiOptions = [
-  "Jalan Kaki",
-  "Sepeda",
-  "Sepeda Motor",
-  "Mobil",
-  "Angkutan Umum",
 ] as const;
 
 export const onboardingSchema = z.object({

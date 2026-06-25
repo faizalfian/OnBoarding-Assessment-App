@@ -29,22 +29,27 @@ export default async function SectionListPage({
     .where(eq(section.kuisId, kuisIdNum))
     .orderBy(asc(section.urutan));
 
+  const totalDurasi = sections.reduce((acc, s) => acc + (s.durasiMenit ?? 0), 0);
+
   return (
     <div className="p-6">
       <div className="flex items-center justify-between">
         <div>
           <Link href="/admin/kuis" className="text-sm text-muted-foreground hover:underline">
-            &larr; All kuis
+            &larr; Semua kuis
           </Link>
           <h1 className="text-2xl font-semibold">Sections — {kuisRow.judul}</h1>
+          <p className="text-sm text-muted-foreground">
+            Total durasi: {totalDurasi > 0 ? `${totalDurasi} menit` : "—"}
+          </p>
         </div>
         <Link href={`/admin/kuis/${kuisIdNum}/sections/new`} className={buttonVariants()}>
-          + New section
+          + Section baru
         </Link>
       </div>
 
       <div className="mt-6 flex flex-col gap-3">
-        {sections.length === 0 && <p className="text-muted-foreground">No sections yet.</p>}
+        {sections.length === 0 && <p className="text-muted-foreground">Belum ada section.</p>}
         {sections.map((s) => (
           <div
             key={s.id}
@@ -56,7 +61,7 @@ export default async function SectionListPage({
               </span>
               <p className="text-sm text-muted-foreground">
                 {s.tipeSection} &middot; {s.modeKoreksi}
-                {s.durasiMenit ? ` · ${s.durasiMenit} min` : ""}
+                {s.durasiMenit ? ` · ${s.durasiMenit} menit` : ""}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -64,7 +69,7 @@ export default async function SectionListPage({
                 href={`/admin/kuis/${kuisIdNum}/sections/${s.id}/soal`}
                 className={buttonVariants({ variant: "outline", size: "sm" })}
               >
-                Questions
+                Pertanyaan
               </Link>
               <Link
                 href={`/admin/kuis/${kuisIdNum}/sections/${s.id}/edit`}
@@ -76,7 +81,7 @@ export default async function SectionListPage({
                 <input type="hidden" name="id" value={s.id} />
                 <input type="hidden" name="kuisId" value={kuisIdNum} />
                 <Button variant="destructive" size="sm" type="submit">
-                  Delete
+                  Hapus
                 </Button>
               </form>
             </div>

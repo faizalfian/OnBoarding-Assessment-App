@@ -3,22 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import {
-  ChevronsLeft,
-  ChevronsRight,
-  ClipboardCheck,
-  LayoutDashboard,
-  ListChecks,
-  LogOut,
-} from "lucide-react";
+import { ChevronsLeft, ChevronsRight, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logoutAction } from "@/actions/auth";
-
-const NAV_ITEMS = [
-  { href: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/kuis", label: "Quiz builder", icon: ListChecks },
-  { href: "/admin/grading", label: "Manual grading", icon: ClipboardCheck },
-];
+import { ADMIN_NAV_ITEMS as NAV_ITEMS } from "@/components/admin/admin-nav-items";
 
 const COLLAPSE_COOKIE = "admin_sidebar_collapsed";
 
@@ -41,7 +29,7 @@ export function AdminSidebar({
   return (
     <aside
       className={cn(
-        "sticky top-0 flex h-screen flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200",
+        "sticky top-0 hidden h-screen flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 md:flex",
         collapsed ? "w-16" : "w-64"
       )}
     >
@@ -55,7 +43,7 @@ export function AdminSidebar({
         <button
           type="button"
           onClick={toggleCollapsed}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={collapsed ? "Perluas sidebar" : "Tutup sidebar"}
           className="flex size-8 shrink-0 items-center justify-center rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
         >
           {collapsed ? <ChevronsRight className="size-4" /> : <ChevronsLeft className="size-4" />}
@@ -96,14 +84,14 @@ export function AdminSidebar({
         <form action={logoutAction}>
           <button
             type="submit"
-            title={collapsed ? "Log out" : undefined}
+            title={collapsed ? "Keluar" : undefined}
             className={cn(
               "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
               collapsed && "justify-center px-0"
             )}
           >
             <LogOut className="size-4 shrink-0" />
-            {!collapsed && <span>Log out</span>}
+            {!collapsed && <span>Keluar</span>}
           </button>
         </form>
       </div>

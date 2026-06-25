@@ -3,7 +3,7 @@
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { db } from "@/db";
-import { kuis, section, soal } from "@/db/schema";
+import { kuis, section, soal, siswa, pengerjaanSection } from "@/db/schema";
 import { getSession } from "@/lib/auth/session";
 import { kuisSchema, sectionSchema, soalSchema } from "@/lib/validation/quiz";
 
@@ -40,7 +40,7 @@ export async function createKuisAction(
     isActive: formData.get("isActive"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
   const { judul, deskripsi, isActive } = parsed.data;
 
@@ -69,7 +69,7 @@ export async function updateKuisAction(
     isActive: formData.get("isActive"),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
   const { judul, deskripsi, isActive } = parsed.data;
 
@@ -92,6 +92,43 @@ export async function deleteKuisAction(formData: FormData): Promise<void> {
   redirect("/admin/kuis");
 }
 
+export async function toggleKuisActiveAction(formData: FormData): Promise<void> {
+  await requireAdmin();
+  const id = Number(formData.get("id"));
+  const isActive = formData.get("isActive") === "true";
+
+  if (isActive) {
+    await db.transaction(async (tx) => {
+      await tx.update(kuis).set({ isActive: false });
+      await tx.update(kuis).set({ isActive: true }).where(eq(kuis.id, id));
+    });
+  } else {
+    await db.update(kuis).set({ isActive: false }).where(eq(kuis.id, id));
+  }
+
+  const redirectTo = formData.get("redirectTo");
+  redirect(typeof redirectTo === "string" && redirectTo ? redirectTo : "/admin/kuis");
+}
+
+export async function getInProgressAttemptsAction() {
+  await requireAdmin();
+  return db
+    .select({
+      pengerjaanId: pengerjaanSection.id,
+      siswaNama: siswa.namaLengkap,
+      kuisJudul: kuis.judul,
+      sectionJudul: section.judul,
+      durasiMenit: section.durasiMenit,
+      startedAt: pengerjaanSection.startedAt,
+    })
+    .from(pengerjaanSection)
+    .innerJoin(siswa, eq(siswa.id, pengerjaanSection.siswaId))
+    .innerJoin(section, eq(section.id, pengerjaanSection.sectionId))
+    .innerJoin(kuis, eq(kuis.id, section.kuisId))
+    .where(eq(pengerjaanSection.status, "berlangsung"))
+    .orderBy(pengerjaanSection.startedAt);
+}
+
 // ---------- section ----------
 
 export async function createSectionAction(
@@ -109,7 +146,7 @@ export async function createSectionAction(
     durasiMenit: formData.get("durasiMenit") || undefined,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
 
   await db.insert(section).values(parsed.data);
@@ -132,7 +169,7 @@ export async function updateSectionAction(
     durasiMenit: formData.get("durasiMenit") || undefined,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
 
   await db.update(section).set(parsed.data).where(eq(section.id, id));
@@ -162,19 +199,23 @@ export async function createSoalAction(
     sectionId: formData.get("sectionId"),
     urutan: formData.get("urutan"),
     pertanyaan: formData.get("pertanyaan"),
+    petunjuk: formData.get("petunjuk") || undefined,
+    gambarUrl: formData.get("gambarUrl") || undefined,
     opsiJawaban: formData.get("opsiJawaban") || undefined,
     kunciJawaban: formData.get("kunciJawaban") || undefined,
     bobotSkor: formData.get("bobotSkor") || undefined,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
-  const { sectionId, urutan, pertanyaan, opsiJawaban, kunciJawaban, bobotSkor } = parsed.data;
+  const { sectionId, urutan, pertanyaan, petunjuk, gambarUrl, opsiJawaban, kunciJawaban, bobotSkor } = parsed.data;
 
   await db.insert(soal).values({
     sectionId,
     urutan,
     pertanyaan,
+    petunjuk: petunjuk ?? null,
+    gambarUrl: gambarUrl ?? null,
     opsiJawaban: parseOpsiJawaban(opsiJawaban),
     kunciJawaban: kunciJawaban ?? null,
     bobotSkor: String(bobotSkor),
@@ -195,14 +236,16 @@ export async function updateSoalAction(
     sectionId: formData.get("sectionId"),
     urutan: formData.get("urutan"),
     pertanyaan: formData.get("pertanyaan"),
+    petunjuk: formData.get("petunjuk") || undefined,
+    gambarUrl: formData.get("gambarUrl") || undefined,
     opsiJawaban: formData.get("opsiJawaban") || undefined,
     kunciJawaban: formData.get("kunciJawaban") || undefined,
     bobotSkor: formData.get("bobotSkor") || undefined,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
-  const { sectionId, urutan, pertanyaan, opsiJawaban, kunciJawaban, bobotSkor } = parsed.data;
+  const { sectionId, urutan, pertanyaan, petunjuk, gambarUrl, opsiJawaban, kunciJawaban, bobotSkor } = parsed.data;
 
   await db
     .update(soal)
@@ -210,6 +253,8 @@ export async function updateSoalAction(
       sectionId,
       urutan,
       pertanyaan,
+      petunjuk: petunjuk ?? null,
+      gambarUrl: gambarUrl ?? null,
       opsiJawaban: parseOpsiJawaban(opsiJawaban),
       kunciJawaban: kunciJawaban ?? null,
       bobotSkor: String(bobotSkor),

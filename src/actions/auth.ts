@@ -22,7 +22,7 @@ export async function loginAction(
   });
 
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
 
   const { username, password } = parsed.data;
@@ -30,12 +30,12 @@ export async function loginAction(
   const [user] = await db.select().from(users).where(eq(users.username, username)).limit(1);
 
   if (!user) {
-    return { error: "Invalid username or password" };
+    return { error: "Username atau password salah" };
   }
 
   const isValid = await verifyPassword(password, user.password);
   if (!isValid) {
-    return { error: "Invalid username or password" };
+    return { error: "Username atau password salah" };
   }
 
   await createSession({ userId: user.id, username: user.username, role: user.role });

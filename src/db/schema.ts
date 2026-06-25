@@ -21,6 +21,7 @@ export const tipeSectionEnum = pgEnum("tipe_section", [
   "essai",
   "opsi_beralasan",
   "tugas_fisik",
+  "likert",
 ]);
 
 export const modeKoreksiEnum = pgEnum("mode_koreksi", ["otomatis", "manual"]);
@@ -78,6 +79,8 @@ export const soal = pgTable("soal", {
     .references(() => section.id, { onDelete: "cascade" }),
   urutan: integer("urutan").notNull().default(0),
   pertanyaan: text("pertanyaan").notNull(),
+  petunjuk: text("petunjuk"),
+  gambarUrl: text("gambar_url"),
   opsiJawaban: jsonb("opsi_jawaban"),
   kunciJawaban: text("kunci_jawaban"),
   bobotSkor: numeric("bobot_skor", { precision: 6, scale: 2 }).notNull().default("1"),

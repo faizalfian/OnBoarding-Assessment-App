@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
-import { eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { db } from "@/db";
-import { section } from "@/db/schema";
+import { section, soal } from "@/db/schema";
 import { getSession } from "@/lib/auth/session";
 import { SoalForm } from "../soal-form";
 
@@ -20,9 +20,23 @@ export default async function NewSoalPage({
   const [sectionRow] = await db.select().from(section).where(eq(section.id, sectionIdNum)).limit(1);
   if (!sectionRow) notFound();
 
+  const [lastSoal] = await db
+    .select({ urutan: soal.urutan })
+    .from(soal)
+    .where(eq(soal.sectionId, sectionIdNum))
+    .orderBy(desc(soal.urutan))
+    .limit(1);
+  const nextUrutan = (lastSoal?.urutan ?? 0) + 1;
+
   return (
     <div className="flex flex-1 items-center justify-center p-4">
-      <SoalForm kuisId={Number(kuisId)} sectionId={sectionIdNum} />
+      <SoalForm
+        kuisId={Number(kuisId)}
+        sectionId={sectionIdNum}
+        nextUrutan={nextUrutan}
+        defaultPertanyaan={sectionRow.tipeSection === "likert" ? undefined : sectionRow.judul}
+        tipeSection={sectionRow.tipeSection}
+      />
     </div>
   );
 }

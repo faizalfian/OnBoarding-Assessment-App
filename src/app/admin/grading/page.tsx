@@ -32,14 +32,14 @@ export default async function GradingListPage() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-semibold">Manual grading</h1>
+      <h1 className="text-2xl font-semibold">Penilaian manual</h1>
       <p className="text-muted-foreground">
-        Students with ungraded essai / opsi beralasan answers.
+        Siswa dengan jawaban essai / opsi beralasan yang belum dinilai.
       </p>
 
       <div className="mt-6 flex flex-col gap-3">
         {pending.length === 0 && (
-          <p className="text-muted-foreground">Nothing pending review.</p>
+          <p className="text-muted-foreground">Tidak ada yang menunggu penilaian.</p>
         )}
         {pending.map((row) => (
           <div
@@ -48,13 +48,13 @@ export default async function GradingListPage() {
           >
             <div>
               <span className="font-medium">{row.namaLengkap ?? row.username}</span>
-              <p className="text-sm text-muted-foreground">{row.pendingCount} pending</p>
+              <p className="text-sm text-muted-foreground">{row.pendingCount} menunggu</p>
             </div>
             <Link
               href={`/admin/grading/${row.siswaId}`}
               className={buttonVariants({ variant: "outline", size: "sm" })}
             >
-              Review
+              Tinjau
             </Link>
           </div>
         ))}

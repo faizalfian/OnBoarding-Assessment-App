@@ -6,6 +6,7 @@ export const tipeSectionValues = [
   "essai",
   "opsi_beralasan",
   "tugas_fisik",
+  "likert",
 ] as const;
 
 export const modeKoreksiValues = ["otomatis", "manual"] as const;
@@ -33,6 +34,8 @@ export const soalSchema = z.object({
   sectionId: z.coerce.number().int().positive(),
   urutan: z.coerce.number().int().min(0),
   pertanyaan: z.string().trim().min(1, "Question text is required"),
+  petunjuk: z.string().trim().optional(),
+  gambarUrl: z.string().trim().optional(),
   opsiJawaban: z.string().trim().optional(),
   kunciJawaban: z.string().trim().optional(),
   bobotSkor: z.coerce.number().min(0).default(1),

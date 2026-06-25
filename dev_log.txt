@@ -1,0 +1,25 @@
+
+> onboarding-assessment-app@0.1.0 dev C:\Users\Al\Documents\Projects\Solution Based\OnBoarding Assessment App
+> next dev
+
+⚠ Port 3000 is in use by process 34376, using available port 3002 instead.
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3002
+- Network:       http://192.168.1.6:3002
+- Environments: .env
+✓ Ready in 1006ms
+
+ GET /onboarding 200 in 3.9s (next.js: 3.2s, proxy.ts: 14ms, application-code: 625ms)
+⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "192.168.1.6".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['192.168.1.6'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[?25h
+ ELIFECYCLE  Command failed with exit code 1.

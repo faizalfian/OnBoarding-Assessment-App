@@ -46,9 +46,9 @@ export function SectionForm({ kuisId, section }: Props) {
   return (
     <Card className="w-full max-w-lg">
       <CardHeader>
-        <CardTitle>{section ? "Edit section" : "New section"}</CardTitle>
+        <CardTitle>{section ? "Edit section" : "Section baru"}</CardTitle>
         <CardDescription>
-          Controls the UI/scoring behavior for the questions inside it.
+          Mengatur perilaku UI/penilaian untuk pertanyaan di dalamnya.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -57,12 +57,12 @@ export function SectionForm({ kuisId, section }: Props) {
           {section && <input type="hidden" name="id" value={section.id} />}
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="judul">Title</Label>
+            <Label htmlFor="judul">Judul</Label>
             <Input id="judul" name="judul" defaultValue={section?.judul} required />
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="urutan">Order (urutan)</Label>
+            <Label htmlFor="urutan">Urutan</Label>
             <Input
               id="urutan"
               name="urutan"
@@ -74,10 +74,10 @@ export function SectionForm({ kuisId, section }: Props) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="tipeSection">Section type</Label>
+            <Label htmlFor="tipeSection">Tipe section</Label>
             <Select name="tipeSection" defaultValue={section?.tipeSection} required>
               <SelectTrigger id="tipeSection" className="w-full">
-                <SelectValue placeholder="Select type" />
+                <SelectValue placeholder="Pilih tipe" />
               </SelectTrigger>
               <SelectContent>
                 {tipeSectionValues.map((t) => (
@@ -90,10 +90,10 @@ export function SectionForm({ kuisId, section }: Props) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="modeKoreksi">Grading mode</Label>
+            <Label htmlFor="modeKoreksi">Mode penilaian</Label>
             <Select name="modeKoreksi" defaultValue={section?.modeKoreksi ?? "otomatis"} required>
               <SelectTrigger id="modeKoreksi" className="w-full">
-                <SelectValue placeholder="Select grading mode" />
+                <SelectValue placeholder="Pilih mode penilaian" />
               </SelectTrigger>
               <SelectContent>
                 {modeKoreksiValues.map((m) => (
@@ -106,7 +106,7 @@ export function SectionForm({ kuisId, section }: Props) {
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="durasiMenit">Duration (minutes, optional)</Label>
+            <Label htmlFor="durasiMenit">Durasi (menit, opsional)</Label>
             <Input
               id="durasiMenit"
               name="durasiMenit"
@@ -119,7 +119,7 @@ export function SectionForm({ kuisId, section }: Props) {
           {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 
           <Button type="submit" disabled={pending}>
-            {pending ? "Saving..." : "Save"}
+            {pending ? "Menyimpan..." : "Simpan"}
           </Button>
         </form>
       </CardContent>

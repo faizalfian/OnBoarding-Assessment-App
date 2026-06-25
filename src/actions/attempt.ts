@@ -22,19 +22,19 @@ export async function autosaveJawabanAction(
     reason: formData.get("reason") || undefined,
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
   const { soalId, value, reason } = parsed.data;
 
   const [soalRow] = await db.select().from(soal).where(eq(soal.id, soalId)).limit(1);
-  if (!soalRow) return { error: "Question not found" };
+  if (!soalRow) return { error: "Pertanyaan tidak ditemukan" };
 
   const [sectionRow] = await db
     .select()
     .from(section)
     .where(eq(section.id, soalRow.sectionId))
     .limit(1);
-  if (!sectionRow) return { error: "Section not found" };
+  if (!sectionRow) return { error: "Section tidak ditemukan" };
 
   const [progress] = await db
     .select()
@@ -45,21 +45,32 @@ export async function autosaveJawabanAction(
     .limit(1);
 
   if (!progress || progress.status !== "berlangsung") {
-    return { error: "Section is locked or already submitted" };
+    return { error: "Section terkunci atau sudah dikirim" };
   }
 
   if (progress.startedAt && isSectionExpired(progress.startedAt, sectionRow.durasiMenit)) {
     await finishSection(siswaId, sectionRow.id);
-    return { error: "Time is up — this section has been submitted automatically" };
+    return { error: "Waktu habis — section ini telah dikirim otomatis" };
   }
 
   const isiJawaban =
     sectionRow.tipeSection === "opsi_beralasan" ? { pilihan: value, alasan: reason ?? "" } : value;
 
-  const isAutoGraded = sectionRow.tipeSection === "pilgan" && sectionRow.modeKoreksi === "otomatis";
-  const skorOtomatis = isAutoGraded
-    ? (value === soalRow.kunciJawaban ? Number(soalRow.bobotSkor) : 0).toFixed(2)
-    : null;
+  let skorOtomatis: string | null = null;
+  if (sectionRow.modeKoreksi === "otomatis") {
+    if (sectionRow.tipeSection === "pilgan") {
+      skorOtomatis = (value === soalRow.kunciJawaban ? Number(soalRow.bobotSkor) : 0).toFixed(2);
+    } else if (sectionRow.tipeSection === "likert") {
+      skorOtomatis = (Number(soalRow.bobotSkor) * Number(value)).toFixed(2);
+    } else if (sectionRow.tipeSection === "essai" && soalRow.kunciJawaban !== null && Array.isArray(soalRow.opsiJawaban)) {
+      const answerType = soalRow.opsiJawaban[0];
+      if (answerType === "number") {
+        skorOtomatis = (Number(value) === Number(soalRow.kunciJawaban) ? Number(soalRow.bobotSkor) : 0).toFixed(2);
+      } else if (answerType === "short_text") {
+        skorOtomatis = (value.trim().toLowerCase() === soalRow.kunciJawaban.trim().toLowerCase() ? Number(soalRow.bobotSkor) : 0).toFixed(2);
+      }
+    }
+  }
 
   await db
     .insert(jawaban)
@@ -80,12 +91,12 @@ export async function submitSectionAction(
 
   const parsed = sectionActionSchema.safeParse({ sectionId: formData.get("sectionId") });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: parsed.error.issues[0]?.message ?? "Input tidak valid" };
   }
   const { sectionId } = parsed.data;
 
   const [sectionRow] = await db.select().from(section).where(eq(section.id, sectionId)).limit(1);
-  if (!sectionRow) return { error: "Section not found" };
+  if (!sectionRow) return { error: "Section tidak ditemukan" };
 
   await finishSection(siswaId, sectionId);
 

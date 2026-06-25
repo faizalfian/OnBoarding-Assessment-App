@@ -36,14 +36,14 @@ export function TugasFisikForm({ soal, sectionId, alreadyConfirmed }: Props) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-lg border border-border p-6 text-center">
       <p className="text-lg">
-        Complete the physical task sheet that was handed out, then confirm below.
+        Selesaikan lembar tugas fisik yang telah diberikan, lalu konfirmasi di bawah.
       </p>
       <Button onClick={handleConfirm} disabled={pending || confirmed}>
         {confirmed
-          ? "Confirmed"
+          ? "Terkonfirmasi"
           : pending
-            ? "Confirming..."
-            : "I Have Submitted the Answer Sheet"}
+            ? "Mengonfirmasi..."
+            : "Saya Telah Mengirimkan Lembar Jawaban"}
       </Button>
     </div>
   );

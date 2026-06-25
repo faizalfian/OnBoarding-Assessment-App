@@ -56,13 +56,13 @@ export function GradeForm({ jawabanId, siswaId, pertanyaan, answer, existingGrad
 
           <div className="flex gap-3">
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor={`score-${jawabanId}`}>Score (1-4)</Label>
+              <Label htmlFor={`score-${jawabanId}`}>Skor (1-4)</Label>
               <Select
                 name="skorManual"
                 defaultValue={existingGrade?.skorManual ? String(existingGrade.skorManual) : undefined}
               >
                 <SelectTrigger id={`score-${jawabanId}`} className="w-full">
-                  <SelectValue placeholder="Select score" />
+                  <SelectValue placeholder="Pilih skor" />
                 </SelectTrigger>
                 <SelectContent>
                   {[1, 2, 3, 4].map((n) => (
@@ -74,7 +74,7 @@ export function GradeForm({ jawabanId, siswaId, pertanyaan, answer, existingGrad
               </Select>
             </div>
             <div className="flex flex-1 flex-col gap-2">
-              <Label htmlFor={`label-${jawabanId}`}>Orientation label</Label>
+              <Label htmlFor={`label-${jawabanId}`}>Label orientasi</Label>
               <Input
                 id={`label-${jawabanId}`}
                 name="labelOrientasi"
@@ -84,7 +84,7 @@ export function GradeForm({ jawabanId, siswaId, pertanyaan, answer, existingGrad
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor={`note-${jawabanId}`}>Note (optional)</Label>
+            <Label htmlFor={`note-${jawabanId}`}>Catatan (opsional)</Label>
             <Textarea
               id={`note-${jawabanId}`}
               name="catatan"
@@ -96,7 +96,7 @@ export function GradeForm({ jawabanId, siswaId, pertanyaan, answer, existingGrad
           {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 
           <Button type="submit" disabled={pending} className="self-start">
-            {pending ? "Saving..." : existingGrade ? "Update grade" : "Save grade"}
+            {pending ? "Menyimpan..." : existingGrade ? "Perbarui nilai" : "Simpan nilai"}
           </Button>
         </form>
       </CardContent>

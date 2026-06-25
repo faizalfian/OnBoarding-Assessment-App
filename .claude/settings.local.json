@@ -17,7 +17,9 @@
       "PowerShell(wsl -d Ubuntu -- bash -c 'echo MEM:; ls /home/alfian/.claude/memory; echo PLUG:; ls /home/alfian/.claude/plugins')",
       "PowerShell(wsl -d Ubuntu -- cp /mnt/c/Users/Al/AppData/Local/Temp/claude/C--Users-Al-Documents-Projects-Solution-Based-OnBoarding-Assessment-App/d7e2b8d0-520a-443d-b22d-03507aa255fb/scratchpad/wsl_settings.json /home/alfian/.claude/settings.json)",
       "PowerShell(wsl -d Ubuntu -- bash -c 'python3 -c \"import json; json.load\\(open\\(\\\\\"/home/alfian/.claude/settings.json\\\\\"\\)\\)\" && echo VALID_JSON; ls -la /home/alfian/.claude')",
-      "PowerShell(wsl -d Ubuntu -- python3 -m json.tool /home/alfian/.claude/settings.json)"
+      "PowerShell(wsl -d Ubuntu -- python3 -m json.tool /home/alfian/.claude/settings.json)",
+      "Bash(rtk tsc *)",
+      "PowerShell(rtk tsc *)"
     ]
   },
   "enabledMcpjsonServers": [

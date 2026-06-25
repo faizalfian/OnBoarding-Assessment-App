@@ -47,13 +47,13 @@ export default async function GradingDetailPage({
   return (
     <div className="p-6">
       <Link href="/admin/grading" className="text-sm text-muted-foreground hover:underline">
-        &larr; All students
+        &larr; Semua siswa
       </Link>
       <h1 className="text-2xl font-semibold">{siswaRow.namaLengkap}</h1>
 
       <div className="mt-6 flex flex-col gap-4">
         {gradable.length === 0 && (
-          <p className="text-muted-foreground">No essai/opsi beralasan answers yet.</p>
+          <p className="text-muted-foreground">Belum ada jawaban essai/opsi beralasan.</p>
         )}
         {gradable.map((r) => {
           const answer =

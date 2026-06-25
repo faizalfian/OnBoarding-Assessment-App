@@ -21,8 +21,8 @@ export function LoginForm() {
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>Sign in</CardTitle>
-        <CardDescription>Enter your username and password to continue.</CardDescription>
+        <CardTitle>Masuk</CardTitle>
+        <CardDescription>Masukkan username dan password Anda untuk melanjutkan.</CardDescription>
       </CardHeader>
       <CardContent>
         <form action={action} className="flex flex-col gap-4">
@@ -42,7 +42,7 @@ export function LoginForm() {
           </div>
           {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
           <Button type="submit" disabled={pending} className="w-full">
-            {pending ? "Signing in..." : "Sign in"}
+            {pending ? "Sedang masuk..." : "Masuk"}
           </Button>
         </form>
       </CardContent>
